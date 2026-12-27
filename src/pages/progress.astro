@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalog, url } from '../utils/content.ts';
+import { coursePath, lessonPath } from '../utils/catalog.ts';
+import { minutesText } from '../utils/format.ts';
+const courses = await getCatalog();
+---
+<BaseLayout title="Můj postup" description="Přehled, záloha a obnovení postupu.">
+  <main id="content" class="page" tabindex="-1">
+    <h1 class="section">Můj postup</h1>
+    {courses.map((course) => (
+      <section class="course-row section" data-course-summary={course.id}>
+        <h2><a href={url(coursePath(course.id))}>{course.title}</a></h2>
+        <p><strong data-percent>0</strong> % hotovo, dokončeno <strong data-done>0</strong> z {course.lessons.length}, zbývá <span data-remaining>{minutesText(course.totalMinutes)}</span></p>
+        <div class="meter section" style="margin-bottom:24px" aria-hidden="true"><i data-course-meter={course.id}></i></div>
+        {course.lessons[0] && <a class="button button-primary" href={url(lessonPath(course.lessons[0]))} data-continue={course.id}>Začít kurz</a>}
+      </section>
+    ))}
+    <div class="two">
+      <section aria-labelledby="export">
+        <h2 id="export">Záloha</h2>
+        <label class="field"><span>Váš postup ve formátu JSON</span><textarea id="export-json" class="text-field" readonly data-export-json></textarea></label>
+        <div class="button-row">
+          <button class="button" type="button" data-export-copy>Zkopírovat JSON</button>
+          <button class="button" type="button" data-export-download>Stáhnout soubor</button>
+        </div>
+      </section>
+      <section aria-labelledby="import">
+        <h2 id="import">Obnovení</h2>
+        <form data-import>
+          <label class="field"><span>Vložte zálohu</span><textarea id="import-json" class="text-field" placeholder={'{"version":1, …}'}></textarea></label>
+          <label class="field"><span>Nebo vyberte soubor</span><input id="import-file" type="file" accept="application/json,.json" /></label>
+          <div class="button-row">
+            <button class="button" type="submit">Obnovit postup</button>
+            <button class="button" type="button" data-reset>Smazat postup</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <p class="message" role="status" data-progress-message></p>
+    <dialog data-reset-dialog aria-labelledby="reset-title">
+      <div class="dialog-body">
+        <h2 id="reset-title">Smazat celý postup?</h2>
+        <p>Dokončené lekce se označí jako nedokončené. Bez zálohy to nejde vrátit.</p>
+        <div class="button-row"><button class="button button-primary" type="button" data-reset-confirm>Smazat</button><button class="button" type="button" data-close>Ponechat</button></div>
+      </div>
+    </dialog>
+  </main>
+</BaseLayout>

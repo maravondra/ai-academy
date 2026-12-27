@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalog, url } from '../utils/content.ts';
+import { lessonPath } from '../utils/catalog.ts';
+const lessons = (await getCatalog()).flatMap((course) => course.lessons);
+const terms = (await getCollection('glossary')).sort((a, b) => a.data.term.localeCompare(b.data.term, 'cs'));
+---
+<BaseLayout title="Slovníček" description="Pojmy z oblasti Agent Skills.">
+  <main id="content" class="page" tabindex="-1">
+    <h1 class="section">Slovníček</h1>
+    <dl class="glossary">
+      {terms.map(({ id, data }) => {
+        const lesson = lessons.find((item) => item.id === data.lesson);
+        return <div id={id}><dt>{data.term}</dt><dd>{data.definition}{lesson && <> <a href={url(lessonPath(lesson))}>{lesson.title}</a></>}</dd></div>;
+      })}
+    </dl>
+  </main>
+</BaseLayout>

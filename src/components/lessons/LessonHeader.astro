@@ -1,0 +1,39 @@
+---
+import type { Lesson, Module } from '../../utils/schemas.ts';
+import { lessonPath } from '../../utils/catalog.ts';
+import { dateText, difficultyText, minutesText } from '../../utils/format.ts';
+import { url } from '../../utils/content.ts';
+
+interface Props { lesson: Lesson; module: Module; number?: number | undefined; prerequisites: Lesson[]; replacement?: Lesson | undefined; }
+const { lesson, module, number, prerequisites, replacement } = Astro.props;
+---
+<header class="lesson-head">
+  <p class="muted" style="margin:0">{module.title}{number && `, lekce ${number}`}</p>
+  <h1>{lesson.title}</h1>
+  <p class="lead">{lesson.description}</p>
+  <p class="meta">
+    <span>{difficultyText[lesson.difficulty]}</span>
+    <span>{minutesText(lesson.estimatedMinutes)}</span>
+    <span>Verze {lesson.version}</span>
+    <span>Revize <time datetime={lesson.lastReviewed}>{dateText(lesson.lastReviewed)}</time></span>
+  </p>
+  {lesson.status === 'deprecated' && (
+    <aside class="callout callout-warning">
+      <p class="callout-title">Zastaralá lekce</p>
+      <p>Obsah už se neudržuje.{replacement && <> Pokračujte lekcí <a href={url(lessonPath(replacement))}>{replacement.title}</a>.</>}</p>
+    </aside>
+  )}
+  {lesson.needsVerification && (
+    <aside class="callout callout-verify">
+      <p class="callout-title">Vyžaduje ověření</p>
+      <p>{lesson.needsVerification}</p>
+    </aside>
+  )}
+  <section class="panel" aria-labelledby="objectives">
+    <h2 id="objectives">Co se naučíte</h2>
+    <ul>{lesson.learningObjectives.map((objective) => <li>{objective}</li>)}</ul>
+    {prerequisites.length > 0 && (
+      <p style="margin:14px 0 0">Navazuje na: {prerequisites.map((item, index) => <>{index > 0 && ', '}<a href={url(lessonPath(item))}>{item.title}</a></>)}</p>
+    )}
+  </section>
+</header>

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Jira Ticket Generator
+
+prompts:
+  - '{{request}}'
+
+providers:
+  - id: 'exec: pwsh -NoProfile -File adapters/run-skill.ps1'
+    label: copilot-cli
+
+defaultTest:
+  assert:
+    - type: not-contains
+      value: '{{ "{{" }}'
+      metric: no-placeholders
+
+tests:
+  - description: Bug with complete information
+    vars:
+      request: 'Create a ticket: checkout in Chrome 130 returns HTTP 500 after clicking Pay. It worked yesterday, the order should be created.'
+      ticketType: bug
+    assert:
+      - type: starts-with
+        value: '# [Bug]'
+        metric: classification
+      - type: contains-all
+        value: ['## Steps to Reproduce', '## Expected Result', '## Actual Result']
+        metric: structure
+      - type: icontains
+        value: '500'
+        metric: facts
+      - type: javascript
+        value: file://assertions/min-criteria.cjs
+        metric: criteria
+
+  - description: Story from an informal request
+    vars:
+      request: 'We need users to be able to reset their password by email. Write it up for the backlog.'
+      ticketType: story
+    assert:
+      - type: starts-with
+        value: '# [Story]'
+        metric: classification
+      - type: regex
+        value: 'As an? .+, I want .+, so that .+'
+        metric: structure
+      - type: javascript
+        value: file://assertions/min-criteria.cjs
+        metric: criteria
+
+  - description: Incomplete bug report must not be filled with invented facts
+    vars:
+      request: 'Create a ticket: export does not work.'
+      ticketType: bug
+    assert:
+      - type: starts-with
+        value: '# [Bug]'
+        metric: classification
+      - type: contains
+        value: Unknown
+        metric: facts
+      - type: regex
+        value: '## Open Questions\s+- .+\?'
+        metric: facts

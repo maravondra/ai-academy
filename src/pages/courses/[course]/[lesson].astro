@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import LessonLayout from '../../../layouts/LessonLayout.astro';
+import { getCatalog } from '../../../utils/content.ts';
+export async function getStaticPaths() {
+  const entries = await getCollection('lessons');
+  return (await getCatalog()).flatMap((course) =>
+    course.modules.flatMap((module) => module.lessons).map((lesson) => ({
+      params: { course: course.id, lesson: lesson.id },
+      props: { course, entry: entries.find((entry) => entry.data.id === lesson.id)!, allLessons: entries.map((entry) => entry.data) },
+    })),
+  );
+}
+const { course, entry, allLessons } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<LessonLayout {course} lesson={entry.data} {allLessons} {headings}><Content /></LessonLayout>

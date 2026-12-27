@@ -1,0 +1,16 @@
+id: agent-skills-engineering
+title: Agent Skills Engineering
+description: Naučte se navrhovat, testovat a udržovat znovupoužitelné skilly pro AI agenty. Během kurzu postavíte jeden skutečný skill, generátor Jira ticketů, od prvních řádků až po pravidla pro vydání.
+order: 1
+status: published
+language: cs
+audience: Kurz je určený softwarovým inženýrům, architektům a technickým lídrům. Předpokládá základní práci s Gitem a terminálem, zkušenost s vývojem AI agentů nepotřebujete.
+learningObjectives:
+  - Napsat přenositelný SKILL.md podle specifikace Agent Skills
+  - Používat stejný skill v Claude Code i GitHub Copilotu
+  - Rozdělit znalosti mezi instrukce, šablony, reference a skripty
+  - Automaticky testovat chování skillu nástrojem Promptfoo
+  - Řídit autonomii agenta, zpracování chyb a hranice odpovědnosti
+  - Změřit, jestli se skill aktivuje ve správnou chvíli
+  - Rozlišit instrukci od skutečně vynuceného omezení
+  - Refaktorovat a vydávat skill s jasnými pravidly kvality

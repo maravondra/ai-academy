@@ -1,0 +1,5 @@
+id: fundamentals
+course: agent-skills-engineering
+title: Základy Agent Skills
+description: První skill, jeho spuštění ve dvou agentech a základní kontroly.
+order: 1

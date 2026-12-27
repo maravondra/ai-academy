@@ -1,0 +1,123 @@
+acceptance-criteria:
+  term: "Acceptance Criteria"
+  definition: "Ověřitelné podmínky, podle kterých se pozná, že je práce hotová. Každá popisuje jeden pozorovatelný výsledek."
+  lesson: few-shot-examples
+adapter:
+  term: "Adaptér"
+  definition: "Krátký program, který převádí rozhraní jednoho nástroje na rozhraní druhého. V kurzu spojuje Promptfoo s Copilot CLI."
+  lesson: automated-skill-testing
+agent:
+  term: "AI agent"
+  definition: "Program, který s pomocí jazykového modelu plní úkol v několika krocích a používá přitom nástroje."
+agent-skill:
+  term: "Agent Skill"
+  definition: "Adresář se souborem SKILL.md a případnými skripty, šablonami a dokumentací, který agentovi dodává znalost konkrétního postupu."
+  lesson: introduction-to-agent-skills
+allowed-tools:
+  term: "allowed-tools"
+  definition: "Experimentální pole se seznamem předem schválených nástrojů. Neomezuje používání ostatních."
+  lesson: tool-permissions-and-security
+assertion:
+  term: "Assertion"
+  definition: "Kontrola jedné vlastnosti výstupu v testu."
+  lesson: promptfoo-configuration
+assets:
+  term: "assets"
+  definition: "Adresář skillu pro statické zdroje, například šablony a schémata."
+  lesson: assets-and-templates
+compatibility:
+  term: "compatibility"
+  definition: "Volitelné textové pole s požadavky skillu na prostředí. Nic nevynucuje."
+  lesson: compatibility-and-dependencies
+context-window:
+  term: "Kontextové okno"
+  definition: "Omezené množství textu, se kterým model pracuje najednou. Sdílejí ho instrukce, konverzace i načtené soubory."
+  lesson: progressive-disclosure
+description:
+  term: "description"
+  definition: "Povinné pole, podle kterého agent rozhoduje, jestli skill použije."
+  lesson: skill-discovery
+deterministic:
+  term: "Deterministické chování"
+  definition: "Stejný vstup dává vždy stejný výstup. Platí pro skript, ne pro jazykový model."
+  lesson: deterministic-execution
+evaluation:
+  term: "Evaluace (eval)"
+  definition: "Opakovatelné měření kvality výstupů modelu nebo agenta na sadě případů."
+  lesson: ai-evaluations
+exec-provider:
+  term: "exec provider"
+  definition: "Způsob, jak Promptfoo spustí libovolný program a použije jeho výstup jako odpověď."
+  lesson: automated-skill-testing
+few-shot:
+  term: "Few-shot learning"
+  definition: "Vložení několika příkladů přímo do zadání, aby model pochopil požadovaný tvar odpovědi."
+  lesson: few-shot-examples
+frontmatter:
+  term: "YAML frontmatter"
+  definition: "Blok metadat mezi řádky se třemi pomlčkami na začátku souboru SKILL.md."
+  lesson: introduction-to-agent-skills
+generator-validator:
+  term: "Generator–Validator"
+  definition: "Vzor, ve kterém model vytvoří návrh a deterministický kód ho zkontroluje."
+  lesson: deterministic-execution
+llm-rubric:
+  term: "llm-rubric"
+  definition: "Assertion v Promptfoo, u které splnění kritéria posuzuje jiný model."
+  lesson: promptfoo-configuration
+non-interactive:
+  term: "Neinteraktivní režim"
+  definition: "Spuštění agenta jedním příkazem bez možnosti doplňujících otázek."
+  lesson: non-interactive-execution
+orchestration:
+  term: "Orchestrace"
+  definition: "Řízení pořadí a předávání dat mezi několika kroky, skilly nebo agenty."
+  lesson: skill-composition
+progressive-disclosure:
+  term: "Progressive disclosure"
+  definition: "Postupné načítání skillu: metadata, instrukce a teprve podle potřeby další soubory."
+  lesson: progressive-disclosure
+prompt-injection:
+  term: "Prompt injection"
+  definition: "Útok, při kterém cizí text obsahuje pokyny vydávané za zadání pro model."
+  lesson: tool-permissions-and-security
+provider:
+  term: "Provider"
+  definition: "V Promptfoo model, služba nebo program, který odpovídá na testovací zadání."
+  lesson: promptfoo-configuration
+quality-gate:
+  term: "Quality gate"
+  definition: "Podmínka, kterou musí změna splnit, aby mohla pokračovat k vydání."
+  lesson: test-isolation
+references:
+  term: "references"
+  definition: "Adresář skillu pro dokumentaci, kterou agent čte jen v případě potřeby."
+  lesson: progressive-disclosure
+regression-test:
+  term: "Regresní test"
+  definition: "Test, který hlídá, že se dříve opravená chyba nevrátí."
+  lesson: test-isolation
+sandbox:
+  term: "Sandbox"
+  definition: "Oddělené prostředí s omezeným přístupem k souborům, síti a příkazům."
+  lesson: tool-permissions-and-security
+scripts:
+  term: "scripts"
+  definition: "Adresář skillu pro spustitelný kód."
+  lesson: deterministic-execution
+skill-md:
+  term: "SKILL.md"
+  definition: "Povinný soubor skillu s metadaty a instrukcemi."
+  lesson: introduction-to-agent-skills
+skills-ref:
+  term: "skills-ref"
+  definition: "Referenční knihovna pro strukturální validaci skillů. Balíček z PyPI instaluje příkaz agentskills."
+  lesson: structural-validation
+token:
+  term: "Token"
+  definition: "Jednotka textu, se kterou pracuje jazykový model. Podle počtu tokenů se měří délka kontextu i cena."
+  lesson: progressive-disclosure
+trigger-rate:
+  term: "Podíl vyvolání (trigger rate)"
+  definition: "Podíl běhů, ve kterých agent pro dané zadání skill opravdu použil."
+  lesson: skill-discovery

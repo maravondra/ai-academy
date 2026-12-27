@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CourseDashboard from '../../../components/learning/CourseDashboard.astro';
+import { getCatalog } from '../../../utils/content.ts';
+export async function getStaticPaths() {
+  return (await getCatalog()).map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+const { course } = Astro.props;
+---
+<BaseLayout title={course.title} description={course.description}>
+  <main id="content" tabindex="-1"><CourseDashboard {course} /></main>
+</BaseLayout>

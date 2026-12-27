@@ -1,0 +1,19 @@
+---
+/** One tick per lesson. Completed lessons turn into filled segments, the pointer marks the next one. */
+import { lessonPath, type CourseNode } from '../../utils/catalog.ts';
+import { url } from '../../utils/content.ts';
+interface Props { course: CourseNode; }
+const { course } = Astro.props;
+---
+<ol class="scale" aria-label="Postup kurzem">
+  {course.modules.map((module) => (
+    <li style={`--count:${module.lessons.length}`}>
+      <ol>
+        {module.lessons.map((lesson) => (
+          <li><a href={url(lessonPath(lesson))} data-lesson-id={lesson.id} title={lesson.title} aria-label={lesson.title}><span class="visually-hidden" data-done-text></span></a></li>
+        ))}
+      </ol>
+      <div class="label">{module.title}</div>
+    </li>
+  ))}
+</ol>

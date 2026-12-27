@@ -1,0 +1,4 @@
+---
+interface Props { headings: { slug: string; text: string }[]; }
+---
+<ul>{Astro.props.headings.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>

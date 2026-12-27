@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/content.ts';
+---
+<BaseLayout title="Stránka nenalezena" description="Stránka neexistuje.">
+  <main id="content" class="page" tabindex="-1"><h1>Stránka tu není</h1><p style="margin-top:20px"><a href={url('/')}>Zpět na kurz</a></p></main>
+</BaseLayout>

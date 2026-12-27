@@ -1,0 +1,23 @@
+---
+import type { Lesson } from '../../utils/schemas.ts';
+import { lessonPath } from '../../utils/catalog.ts';
+import { url } from '../../utils/content.ts';
+
+interface Props { lesson: Lesson; previous?: Lesson | undefined; next?: Lesson | undefined; }
+const { lesson, previous, next } = Astro.props;
+---
+<footer class="lesson-end">
+  {lesson.references.length > 0 && (
+    <section class="references" aria-labelledby="references">
+      <h2 id="references">Reference</h2>
+      <ul>{lesson.references.map((item) => <li><a href={item.url} target="_blank" rel="noopener">{item.title}</a></li>)}</ul>
+    </section>
+  )}
+  {lesson.status === 'published' && (
+    <button class="button button-primary" type="button" data-complete={lesson.id} aria-pressed="false">Označit jako dokončenou</button>
+  )}
+  <nav class="pager" aria-label="Předchozí a další lekce">
+    {previous && <a href={url(lessonPath(previous))} rel="prev"><small>Předchozí</small>{previous.title}</a>}
+    {next && <a class="next" href={url(lessonPath(next))} rel="next"><small>Další</small>{next.title}</a>}
+  </nav>
+</footer>

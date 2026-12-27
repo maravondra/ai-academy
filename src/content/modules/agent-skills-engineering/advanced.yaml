@@ -1,0 +1,5 @@
+id: advanced
+course: agent-skills-engineering
+title: Pokročilé skill engineering
+description: Autonomie, větvení, chyby, aktivace a refaktoring.
+order: 4

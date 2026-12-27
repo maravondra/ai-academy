@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CourseNav from '../components/navigation/CourseNav.astro';
+import TableOfContents from '../components/navigation/TableOfContents.astro';
+import LessonHeader from '../components/lessons/LessonHeader.astro';
+import LessonFooter from '../components/lessons/LessonFooter.astro';
+import { getNeighbours, type CourseNode } from '../utils/catalog.ts';
+import type { Lesson } from '../utils/schemas.ts';
+
+interface Props { course: CourseNode; lesson: Lesson; allLessons: Lesson[]; headings: { depth: number; slug: string; text: string }[]; }
+const { course, lesson, allLessons, headings } = Astro.props;
+const module = course.modules.find((item) => item.id === lesson.module)!;
+const { number, previous, next } = getNeighbours(course, lesson.id);
+const byId = (id: string) => allLessons.find((item) => item.id === id);
+const prerequisites = lesson.prerequisites.map(byId).filter((item) => item !== undefined);
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+<BaseLayout title={lesson.title} description={lesson.description} course={course} lessonId={lesson.id}>
+  <div class="lesson-layout">
+    <div class="sidebar"><CourseNav course={course} lessonId={lesson.id} /></div>
+    <main id="content" class="lesson" tabindex="-1" data-lesson-page={lesson.id} data-course={course.id}>
+      <LessonHeader {lesson} {module} {number} {prerequisites} replacement={lesson.replacedBy ? byId(lesson.replacedBy) : undefined} />
+      <details class="disclosure toc-inline"><summary>Obsah lekce</summary><TableOfContents headings={sections} /></details>
+      <article class="prose"><slot /></article>
+      <LessonFooter {lesson} {previous} {next} />
+    </main>
+    <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">Na této stránce</h2><TableOfContents headings={sections} /></nav>
+  </div>
+</BaseLayout>

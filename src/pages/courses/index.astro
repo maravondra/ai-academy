@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCatalog, url } from '../../utils/content.ts';
+import { coursePath } from '../../utils/catalog.ts';
+import { lessonsText, minutesText, modulesText } from '../../utils/format.ts';
+const courses = await getCatalog();
+---
+<BaseLayout title="Kurzy" description="Přehled dostupných kurzů.">
+  <main id="content" class="page" tabindex="-1">
+    <h1 class="section">Kurzy</h1>
+    {courses.map((course) => (
+      <article class="course-row">
+        <h2><a href={url(coursePath(course.id))}>{course.title}</a></h2>
+        <p>{course.description}</p>
+        <p class="muted">{modulesText(course.modules.length)}, {lessonsText(course.lessons.length)}, {minutesText(course.totalMinutes)}</p>
+        <div class="meter" aria-hidden="true"><i data-course-meter={course.id}></i></div>
+      </article>
+    ))}
+  </main>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import Mark from '../common/Mark.astro';
+import { coursePath, lessonPath, type CourseNode } from '../../utils/catalog.ts';
+import { url } from '../../utils/content.ts';
+
+interface Props { course: CourseNode; lessonId?: string | undefined; }
+const { course, lessonId } = Astro.props;
+---
+<nav class="course-nav" aria-label="Lekce kurzu">
+  <a href={url(coursePath(course.id))}>{course.title}</a>
+  <div class="meter" aria-hidden="true"><i data-course-meter={course.id}></i></div>
+  {course.modules.map((module) => (
+    <details open={module.lessons.some((lesson) => lesson.id === lessonId)}>
+      <summary>{module.title}</summary>
+      <ul>
+        {module.lessons.map((lesson) => (
+          <li>
+            <a href={url(lessonPath(lesson))} data-lesson-id={lesson.id} aria-current={lesson.id === lessonId ? 'page' : undefined}>
+              <Mark />
+              <span>{lesson.title}{lesson.status === 'deprecated' && ' (zastaralé)'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</nav>

@@ -1,0 +1,52 @@
+---
+import Mark from '../common/Mark.astro';
+import CourseScale from './CourseScale.astro';
+import { lessonPath, type CourseNode } from '../../utils/catalog.ts';
+import { lessonsText, minutesText, modulesText } from '../../utils/format.ts';
+import { url } from '../../utils/content.ts';
+
+interface Props { course: CourseNode; }
+const { course } = Astro.props;
+const first = course.lessons[0];
+---
+<div class="hero">
+  <div class="hero-text">
+    <h1>{course.title}</h1>
+    <p>{course.description}</p>
+    <div class="readout" data-course-summary={course.id}>
+      <dl>
+        <div class="main"><dt>hotovo</dt><dd><span data-percent>0</span> %</dd></div>
+        <div><dt>dokončeno z {lessonsText(course.lessons.length)}</dt><dd data-done>0</dd></div>
+        <div><dt>zbývá</dt><dd data-remaining>{minutesText(course.totalMinutes)}</dd></div>
+        <div><dt>rozsah</dt><dd>{modulesText(course.modules.length)}</dd></div>
+      </dl>
+      {first && <a class="button button-primary" href={url(lessonPath(first))} data-continue={course.id}>Začít kurz</a>}
+    </div>
+  </div>
+  <CourseScale course={course} />
+</div>
+<div class="page">
+  <section class="section" aria-labelledby="modules">
+    <h2 id="modules">Moduly a lekce</h2>
+    {course.modules.map((module) => (
+      <article class="module">
+        <div><h3>{module.title}</h3><p>{module.description}</p></div>
+        <ol class="lesson-list">
+          {module.lessons.map((lesson) => (
+            <li>
+              <a href={url(lessonPath(lesson))} data-lesson-id={lesson.id}>
+                <Mark /><span>{lesson.title}{lesson.status === 'deprecated' && ' (zastaralé)'}</span>
+                <span class="minutes">{minutesText(lesson.estimatedMinutes)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </section>
+  <section aria-labelledby="goals">
+    <h2 id="goals">Po dokončení kurzu budete umět</h2>
+    <ul class="objectives">{course.learningObjectives.map((objective) => <li>{objective}</li>)}</ul>
+    {course.audience && <p class="muted" style="margin-top:24px">{course.audience}</p>}
+  </section>
+</div>

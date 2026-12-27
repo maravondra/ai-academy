@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/navigation/SiteHeader.astro';
+import SearchDialog from '../components/navigation/SearchDialog.astro';
+import { lessonPath, type CourseNode } from '../utils/catalog.ts';
+import { getCatalog } from '../utils/content.ts';
+
+interface Props { title: string; description: string; course?: CourseNode; lessonId?: string; }
+const { title, description, course, lessonId } = Astro.props;
+const site = 'Agent Skills Engineering Academy';
+const catalog = (await getCatalog()).map((item) => ({
+  id: item.id,
+  lessons: item.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title, minutes: lesson.estimatedMinutes, path: lessonPath(lesson) })),
+}));
+---
+<!doctype html>
+<html lang="cs" data-base={import.meta.env.BASE_URL}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{title === site ? site : `${title} – Agent Skills Academy`}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" />
+    <script is:inline>
+      try { const theme = localStorage.getItem('asa:theme'); if (theme) document.documentElement.dataset.theme = theme; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Přeskočit na obsah</a>
+    <div id="view">
+      <SiteHeader course={course} lessonId={lessonId} />
+      <slot />
+    </div>
+    <footer class="site-footer">
+      <p>Nezávislý vzdělávací materiál. Postup se ukládá jen ve vašem prohlížeči. Názvy produktů patří jejich vlastníkům.</p>
+    </footer>
+    <SearchDialog />
+    <script type="application/json" id="catalog" set:html={JSON.stringify(catalog).replace(/</g, '\\u003c')} />
+    <script>import '../scripts/main.ts';</script>
+  </body>
+</html>
