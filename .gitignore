@@ -1,0 +1,30 @@
+# Závislosti
+node_modules/
+
+# Výstup sestavení
+dist/
+dist-artifact/
+.astro/
+
+# Generované soubory (kopie knihoven, např. Mermaid)
+public/vendor/
+
+# Tajné údaje a lokální nastavení
+.env
+.env.*
+!.env.example
+
+# Logy
+*.log
+
+# Testy
+coverage/
+test-results/
+playwright-report/
+
+# Systém a editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
